@@ -1,0 +1,24 @@
+Things that are completed in the chess game 
+1.all the l0gic for both green and white pieces  completed
+2.al the pieces can see where they can move 
+3.the highlighting of pieces is completed
+4.make one color piece move after another like alternate turns (if green moves it cant make another move until white moves)(also always make the white piece move first)
+2.(fixed)fix the movement bug where ...if you click a piece and the possible move shows we can move any other piece to that square
+
+
+
+
+
+
+things that are remaining in the chess game
+
+
+4.add 12...78 and AB..GH in side of square
+5.add a home screen where they can click to start game in this home screen they can select the time and the color they want to play with and if they want to play with a friend or with ai(will be added in last after all the other features are added)
+
+6.make the game online if possible so 2 players can play with each other via internet
+
+7.check/checkmate decision
+8.draw/resign option
+10.en passant and castling
+11.pawn promotion(to queen, rook..)

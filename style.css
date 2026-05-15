@@ -1,0 +1,273 @@
+body{
+    display: flex;
+justify-content: center;
+align-items: center;
+flex-direction: column;
+padding: 0px;
+margin: 0px;
+font-family: poppins;
+font-weight: 400;
+font-size: 14px;
+}
+
+
+*{
+    
+    box-sizing: border-box;
+}
+#chess-squaes{
+    z-index: 5;
+}
+ #green-knight, #green-bishop, #green-queen, #green-king, #green-pawn,#green-rook, #white-knight, #white-bishop, #white-queen, #white-king, #white-pawn,#white-rook
+{
+    height: 10px;
+    z-index: 10;
+}
+
+@media screen and (max-width:768px) {
+    #main-chess-container{
+    display:grid;
+   grid-template-columns: 30px repeat(8, auto) 30px;
+    grid-template-rows: 30px repeat(8, auto) 30px;
+    border: 1px solid;
+    aspect-ratio: 1/1;
+    height: fit-content;
+    width: fit-content;
+    
+}
+#chess-squares{
+    border: 1px solid #333;
+    min-width: 65px;
+    min-height: 65px;
+    aspect-ratio: 1/1;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z
+}
+
+#green-knight, #green-bishop, #green-queen, #green-king, #green-pawn,#green-rook, #white-knight, #white-bishop, #white-queen, #white-king, #white-pawn,#white-rook{
+    min-width: 70px;
+    min-height: 70px;
+    aspect-ratio: 1/1;
+    position: absolute;
+
+}
+
+
+}
+
+@media screen and ( max-width:400px) {
+    #main-chess-container{
+    display:grid;
+ grid-template-columns: 30px repeat(8, auto) 30px;
+grid-template-rows: 30px repeat(8, auto) 30px;
+    border: 1px solid;
+    aspect-ratio: 1/1;
+    height: fit-content;
+    width: fit-content;
+    
+    
+}
+#chess-squares{
+    border: 1px solid #333;
+    min-width: 40px;
+    min-height: 40px;
+    max-height: 50px;
+    max-height: 50px;
+    aspect-ratio: 1/1;
+    position: relative;
+     display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#green-knight, #green-bishop, #green-queen, #green-king, #green-pawn,#green-rook, #white-knight, #white-bishop, #white-queen, #white-king, #white-pawn,#white-rook{
+    min-width: 40px;
+    min-height: 40px;
+     max-height: 50px;
+    max-height: 50px;
+    aspect-ratio: 1/1;
+    position: absolute;
+}
+}
+
+@media screen and (min-width:768px) {
+    #main-chess-container{
+    display:grid;
+     grid-template-columns: 30px repeat(8, auto) 30px;
+grid-template-rows: 30px repeat(8, auto) 30px;
+    border: 2px solid;
+    aspect-ratio: 1/1;
+
+    
+}
+#chess-squares{
+    border: 1px solid #333;
+    min-width: 80px;
+    min-height: 80px;
+    max-width: 90px;
+    max-height: 90px;
+    aspect-ratio: 1/1;
+    position: relative;
+     display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#green-knight, #green-bishop, #green-queen, #green-king, #green-pawn,#green-rook, #white-knight, #white-bishop, #white-queen, #white-king, #white-pawn,#white-rook{
+     min-width: 80px;
+    min-height: 80px;
+    max-width: 90px;
+    max-height: 90px;
+    aspect-ratio: 1/1;
+    position: absolute;
+}
+
+#green-rook{
+      min-width: 80px;
+    min-height: 80px;
+    max-width: 90px;
+    max-height: 90px;
+    aspect-ratio: 1/1;
+    position: absolute;
+}
+}
+
+    
+    
+
+#heading-container{
+    display: flex;
+    justify-content: center;
+}
+p{
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    color: #4e7837;
+    
+}
+
+
+#possible-moves{
+    position: absolute;
+    
+    background-color: rgb(193, 192, 192);
+    border-radius: 50%;
+    min-height: 30px;
+    min-width: 30px;
+    z-index: 1;
+}
+
+
+#bg-img{
+    height: auto;
+    width: auto;
+}
+
+#alpha-squares{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #4e7837;
+    font-family: popins;
+    font-weight: bold;
+
+}
+
+#num-squares{
+    color: #4e7837;
+    font-family: poppins;
+    font-weight: bold;
+    display: flex;
+     justify-content: center;
+    align-items: center;
+
+}
+
+
+
+
+#pop-up-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    background: rgba(0, 0, 0, 0.35);
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    animation: overlay-fade-in 0.4s ease forwards;
+}
+
+#pop-up-overlay.active {
+    display: flex;
+}
+
+
+#pop-up-container {
+   
+    background: #fdf6ec;
+    border-radius: 16px;
+    padding: 48px 56px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+    max-width: 480px;
+    width: 90%;
+    animation: box-pop-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s both;
+}
+
+#winner-para {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #2c1a0e;
+    margin: 0 0 32px 0;
+    line-height: 1.3;
+    animation: text-rise 0.4s ease 0.35s both;
+}
+
+
+#return-btn{
+    border: 0;
+    background-color: black;
+    color: white;
+    font-family: inherit;
+    font-weight: inherit;
+    padding:10px 35px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.3s linear;
+
+}
+
+#return-btn:hover{
+box-shadow: 0 0 0.325rem black;
+}
+
+@keyframes overlay-fade-in {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+@keyframes box-pop-in {
+    from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes text-rise {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
