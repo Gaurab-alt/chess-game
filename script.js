@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", function () {
 
     document.getElementById("return-btn").addEventListener("click", function () {
@@ -155,6 +156,124 @@ function addElement(i, j) {
   }
 
   newDiv.addEventListener("click", function () {
+
+    if (newDiv.querySelector("#possible-moves") !== null && selected !== null) {
+      let existingPiece = newDiv.querySelector("img");
+
+      if (existingPiece !== null && existingPiece !== selected) {
+        existingPiece.remove();
+      }
+
+      newDiv.appendChild(selected);
+      if (selectedPiece === "green-king") {
+        greenKingCount++;
+      }
+
+      if (selectedPiece === "white-king") {
+        whiteKingCount++;
+      }
+
+      if (selectedPiece === "green-rook") {
+        if (selectedI === 0 && selectedJ === 0) {
+          leftRookGreenCount++;
+        }
+
+        if (selectedI === 0 && selectedJ === 7) {
+          rightRookGreenCount++;
+        }
+      }
+
+      if (selectedPiece === "white-rook") {
+        if (selectedI === 7 && selectedJ === 0) {
+          leftRookWhiteCount++;
+        }
+
+        if (selectedI === 7 && selectedJ === 7) {
+          rightRookWhiteCount++;
+        }
+      }
+
+      if (selectedPiece === "green-king" && i === 0 && j === 6) {
+        let rook = board[0][7].querySelector("img");
+        rook.remove();
+        board[0][5].appendChild(rook);
+        greenKingCount++;
+        rightRookGreenCount++;
+      }
+
+      if (selectedPiece === "green-king" && i === 0 && j === 2) {
+        let rook = board[0][0].querySelector("img");
+        rook.remove();
+        board[0][3].appendChild(rook);
+        greenKingCount++;
+        leftRookGreenCount++;
+      }
+
+      if (selectedPiece === "white-king" && i === 7 && j === 6) {
+        let rook = board[7][7].querySelector("img");
+        rook.remove();
+        board[7][5].appendChild(rook);
+        whiteKingCount++;
+        rightRookWhiteCount++;
+      }
+
+      if (selectedPiece === "white-king" && i === 7 && j === 2) {
+        let rook = board[7][0].querySelector("img");
+        rook.remove();
+        board[7][3].appendChild(rook);
+        whiteKingCount++;
+        leftRookWhiteCount++;
+      }
+      sound.currentTime = 0;
+      sound.play();
+      removeHighlight();
+      removeMarkers();
+      selected = null;
+      count++;
+      
+      rotateBoard(); // Added board rotation check on move execution
+
+      if (count % 2 !== 0) {
+        if (isChecked("white")) {
+          let kingPos = kingColor("white");
+          highlightThePiecesThatCanBeCaptured(kingPos.row, kingPos.col);
+         if (isCheckMate("white")) {
+            document.getElementById("winner-para").textContent = "Checkmate! Green wins!";
+            document.getElementById("pop-up-overlay").classList.add("active");
+          }
+        }
+      }
+      if (count % 2 === 0) {
+        if (isChecked("green")) {
+          let kingPos = kingColor("green");
+          highlightThePiecesThatCanBeCaptured(kingPos.row, kingPos.col);
+         if (isCheckMate("green")) {
+            document.getElementById("winner-para").textContent = "Checkmate!!! White wins!";
+            document.getElementById("pop-up-overlay").classList.add("active");
+          }
+        }
+      }
+      return; // Exit early since move it complete
+    }
+
+    let clickedImg = newDiv.querySelector("img");
+    if (clickedImg) {
+      if (count % 2 === 0) {
+        if (clickedImg.className === "green") {
+          selected = clickedImg;
+        } else {
+          selected = null;
+        }
+      } else {
+        if (clickedImg.className === "white") {
+          selected = clickedImg;
+        } else {
+          selected = null;
+        }
+      }
+    }
+    // --- END ADDED CLICK AND DROP LOGIC ---
+
     if (currentSeleted !== null) {
       if ((selectedI + selectedJ) % 2 != 0) {
         currentSeleted.style.backgroundColor = "#4e7837";
@@ -334,6 +453,8 @@ function addElement(i, j) {
       removeMarkers();
       selected = null;
       count++;
+      
+      rotateBoard(); 
 
       if (count % 2 !== 0) {
         if (isChecked("white")) {
@@ -2088,4 +2209,35 @@ function queenMovement(i, j) {
       }
     }
   }
+}
+
+
+function rotateBoard() {
+  const container = document.getElementById("main-chess-container");
+  const pieces = document.querySelectorAll("img");
+  const numSquares = document.querySelectorAll("#num-squares");
+  const alphaSquares = document.querySelectorAll("#alpha-squares");
+  
+
+  let rotationAngle = (count % 2 === 0) ? "180deg" : "0deg";
+  
+  if (container) {
+      container.style.transform = `rotate(${rotationAngle})`;
+      container.style.transition = "transform 0.5s ease-in-out";
+  }
+  
+  pieces.forEach(p => {
+      p.style.transform = `rotate(${rotationAngle})`;
+      p.style.transition = "transform 0.5s ease-in-out";
+  });
+  
+  numSquares.forEach(n => {
+      n.style.transform = `rotate(${rotationAngle})`;
+      n.style.transition = "transform 0.5s ease-in-out";
+  });
+  
+  alphaSquares.forEach(a => {
+      a.style.transform = `rotate(${rotationAngle})`;
+      a.style.transition = "transform 0.5s ease-in-out";
+  });
 }
